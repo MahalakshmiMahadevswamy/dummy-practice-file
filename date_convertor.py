@@ -1,0 +1,24 @@
+from datetime import datetime
+
+def convert_date_format(date_str, input_format, output_format):
+    """
+    Convert a date string from one format to another.
+
+    :param date_str: The date string to convert
+    :param input_format: The format of the input date string (e.g., "%Y-%m-%d")
+    :param output_format: The desired format for the output date string (e.g., "%d-%m-%Y")
+    :return: The converted date string in the desired format
+    """
+    # Parse the input date string into a datetime object
+    date_obj = datetime.strptime(date_str, input_format)
+
+    # Format the datetime object into the desired output format
+    return date_obj.strftime(output_format)
+
+
+# Example usage
+if __name__ == "__main__":
+    sample_date = "2026-12-17"
+    converted = convert_date_format(sample_date, "%Y-%m-%d", "%d/%m/%Y")
+    print(f"Original:  {sample_date}")
+    print(f"Converted: {converted}")
